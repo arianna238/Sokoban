@@ -13,9 +13,13 @@ import java.io.IOException;
 
 public class Main extends Application {
     private static final int width =1024;
-    public static final  int height = 640;
+    private static final  int height = 640;
 
-    private Field[][] gameField = new Field[16][10];
+    private static final int Colums=16;
+    private static final int Row=10;
+
+
+    private Field[][] gameField = new Field[Colums][Row];
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -26,6 +30,8 @@ public class Main extends Application {
         root.getChildren().add(canvas);
 
         Scene scene= new Scene(root,width,height);
+
+
 
         stage.setTitle("Sokoban");
         stage.setScene(scene);
