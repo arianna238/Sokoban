@@ -1,6 +1,5 @@
 package sokoban;
 
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -18,6 +17,4 @@ public abstract class Field {
     public void draw(GraphicsContext gc,int colum, int row){
         gc.drawImage(image,colum*Size,row*Size,Size,Size);
     }
-
-
 }

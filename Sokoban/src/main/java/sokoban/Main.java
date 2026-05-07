@@ -48,6 +48,8 @@ public class Main extends Application {
                     gameField[i][j] = new Ground();
                 }
             }
+
         gameField[5][5]= new Player();
+
         }
 }
