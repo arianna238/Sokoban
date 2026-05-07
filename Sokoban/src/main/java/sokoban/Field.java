@@ -15,7 +15,7 @@ public abstract class Field {
     public Field(String imageName){
         image= new Image(getClass().getResourceAsStream("/"+imageName));
     }
-    public void draw (GraphicsContext gc,int colum, int row){
+    public void draw(GraphicsContext gc,int colum, int row){
         gc.drawImage(image,colum*Size,row*Size,Size,Size);
     }
 
