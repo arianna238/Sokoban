@@ -25,7 +25,6 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-
         Pane root = new Pane();
         GameCanvas gameCanvas = new GameCanvas(width, height);
 
