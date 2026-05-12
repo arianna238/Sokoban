@@ -26,22 +26,18 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        GameCanvas gameCanvas = new GameCanvas(width, height);
-
-
-        createGameField();
-
         Pane root = new Pane();
+        GameCanvas gameCanvas = new GameCanvas(width, height);
 
         root.getChildren().add(gameCanvas);
 
+        createGameField();
+
         gameCanvas.draw(gameField, player);
 
-        Scene scene = new Scene(root, width, height);
-
+        Scene scene = new Scene(root);
         stage.setTitle("Sokoban");
         stage.setScene(scene);
-
         stage.show();
     }
 
@@ -56,6 +52,6 @@ public class Main extends Application {
                 }
             }
         gameField[5][5]= player;
-
         }
 }
+
