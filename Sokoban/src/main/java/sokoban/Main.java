@@ -21,23 +21,27 @@ public class Main extends Application {
 
 
     private Field[][] gameField = new Field[Colums][Row];
+    private Player player =new Player();
 
     @Override
     public void start(Stage stage) throws IOException {
 
-        Canvas canvas = new Canvas(width, height);
+        GameCanvas gameCanvas = new GameCanvas(width, height);
+
 
         createGameField();
 
-
         Pane root = new Pane();
 
-        root.getChildren().add(canvas);
+        root.getChildren().add(gameCanvas);
+
+        gameCanvas.draw(gameField, player);
 
         Scene scene = new Scene(root, width, height);
 
         stage.setTitle("Sokoban");
         stage.setScene(scene);
+
         stage.show();
     }
 
@@ -46,10 +50,12 @@ public class Main extends Application {
             for (int i = 0; i < Colums; i++) {
                 for (int j = 0; j < Row; j++) {
                     gameField[i][j] = new Ground();
+                    if (i==Colums-1 || j==0||i==0|| j==Row-1){
+                        gameField[i][j] = new Wall();
+                    }
                 }
             }
-
-        gameField[5][5]= new Player();
+        gameField[5][5]= player;
 
         }
 }
